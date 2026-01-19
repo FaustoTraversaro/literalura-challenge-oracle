@@ -43,7 +43,7 @@ public class Principal {
             } catch (Exception e) {
                 opcion = -1;
             }
-            teclado.nextLine(); // Limpiar buffer
+            teclado.nextLine();
 
             switch (opcion) {
                 case 1:
@@ -76,8 +76,6 @@ public class Principal {
     private void buscarLibroWeb() {
         System.out.println("Ingrese el nombre del libro que desea buscar:");
         var tituloLibro = teclado.nextLine();
-        // Nota: Si deseas ver el JSON para debug, puedes descomentar la siguiente línea:
-        // System.out.println(consumoAPI.obtenerDatos(URL_BASE + "?search=" + tituloLibro.replace(" ", "+")));
 
         var json = consumoAPI.obtenerDatos(URL_BASE + "?search=" + tituloLibro.replace(" ", "+"));
         var datosBusqueda = conversor.obtenerDatos(json, DatosGutendex.class);
@@ -86,7 +84,6 @@ public class Principal {
             DatosLibro datosLibro = datosBusqueda.getResultados().get(0);
             Libro libro = new Libro(datosLibro);
 
-            // Verificamos si tiene autores antes de asignar
             if (!datosLibro.getAutores().isEmpty()) {
                 Autor autor = new Autor(datosLibro.getAutores().get(0));
                 libro.setAutor(autor);
@@ -132,14 +129,12 @@ public class Principal {
         }
     }
 
-    // MÉTODO MODIFICADO CON VALIDACIÓN Y MANEJO DE ERRORES
     private void mostrarAutoresVivos() {
         System.out.println("Ingrese el año vivo de autor(es) que desea buscar:");
         try {
             var anio = teclado.nextInt();
-            teclado.nextLine(); // Limpiar el buffer
+            teclado.nextLine();
 
-            // Validación de número negativo
             if (anio < 0) {
                 System.out.println("El año no puede ser negativo.");
                 return;
@@ -155,7 +150,7 @@ public class Principal {
             }
         } catch (Exception e) {
             System.out.println("Dato inválido: Debe ingresar un número entero (ej: 1950).");
-            teclado.nextLine(); // Limpiar el scanner para evitar bucle infinito
+            teclado.nextLine();
         }
     }
 

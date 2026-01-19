@@ -19,7 +19,6 @@ public class Autor {
     public Autor(){}
 
     public Autor(DatosAutor datosAutor){
-        // CORRECCIÓN: Usamos getters porque DatosAutor es una CLASE, no un RECORD
         this.nombre = datosAutor.getNombre();
         this.fechaDeNacimiento = datosAutor.getFechaDeNacimiento();
         this.fechaDeFallecimiento = datosAutor.getFechaDeFallecimiento();
@@ -29,7 +28,6 @@ public class Autor {
     public Integer getFechaDeNacimiento() { return fechaDeNacimiento; }
     public Integer getFechaDeFallecimiento() { return fechaDeFallecimiento; }
 
-    // Es buena práctica agregar setters también por si JPA los necesita
     public void setNombre(String nombre) { this.nombre = nombre; }
     public void setFechaDeNacimiento(Integer fechaDeNacimiento) { this.fechaDeNacimiento = fechaDeNacimiento; }
     public void setFechaDeFallecimiento(Integer fechaDeFallecimiento) { this.fechaDeFallecimiento = fechaDeFallecimiento; }

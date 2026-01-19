@@ -15,7 +15,7 @@ public class InteraluraApplication implements CommandLineRunner {
     private LibroRepository libroRepository;
 
     @Autowired
-    private AutorRepository autorRepository; // <-- Inyección del nuevo repositorio
+    private AutorRepository autorRepository;
 
     public static void main(String[] args) {
         SpringApplication.run(InteraluraApplication.class, args);
@@ -23,7 +23,6 @@ public class InteraluraApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // Pasamos ambos repositorios a la clase Principal
         Principal principal = new Principal(libroRepository, autorRepository);
         principal.muestraElMenu();
     }
